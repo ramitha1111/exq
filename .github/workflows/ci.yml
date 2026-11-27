@@ -27,6 +27,7 @@ jobs:
   test:
     name: Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }}
     runs-on: ubuntu-22.04
+    timeout-minutes: 5
     needs: check_duplicate_runs
     if: ${{ needs.check_duplicate_runs.outputs.should_skip != 'true' }}
 
@@ -106,4 +107,3 @@ jobs:
       if: ${{ ! matrix.coveralls }}
       env:
         MIX_ENV: test
-
